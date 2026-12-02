@@ -252,3 +252,7 @@ process.stdin.on('data', (chunk) => {
     }
   }
 })
+
+process.stdin.on('end', () => {
+  if (codex) codex.child.stdin.end()
+})
